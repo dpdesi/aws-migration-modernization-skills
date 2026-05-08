@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.coverage
+.tox/
+
+# Packaged skills (regenerate from source)
+*.skill
+dist/
+build/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local artifacts
+/tmp/
+/scratch/
+*.local.json
+
+# Eval / test artifacts (if using skill-creator's eval flow)
+*-workspace/
+evals/iteration-*
