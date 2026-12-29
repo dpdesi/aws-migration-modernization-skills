@@ -192,28 +192,62 @@ def plan_waves(decision_payload:dict, dep_payload:dict, constraints:dict)->dict:
     blackouts.sort()
     pending=set(eligible_groups)-set(blocked);completed=set();waves=[]
     crit={"low":0,"medium":1,"high":2,"critical":3}
+    group_items={g:[active[m] for m in groups[g]["members"]] for g in pending}
+    group_deadline={g:min((_date(m["deadline"],"exit_deadline") for m in items if m["deadline"]),default=date.max)
+                    for g,items in group_items.items()}
+    # An urgent consumer makes its prerequisites urgent too. This is a greedy
+    # heuristic, not a proof that a feasible or optimal schedule exists.
+    priority_deadline=dict(group_deadline)
+    changed=True
+    while changed:
+        changed=False
+        for consumer,providers in edges.items():
+            if consumer not in priority_deadline:continue
+            for provider in providers:
+                if provider in priority_deadline and priority_deadline[consumer]<priority_deadline[provider]:
+                    priority_deadline[provider]=priority_deadline[consumer];changed=True
+
+    def window(items):
+        if current is None or any(m["days"] is None for m in items):return None
+        return _next_window(current,max(m["days"] for m in items),blackouts)
+
+    def deadline_conflict(items):
+        dates=window(items)
+        return dates is not None and any(m["deadline"] and dates[1]>_date(m["deadline"],"exit_deadline") for m in items)
+
     while pending:
         ready=sorted((g for g in pending if edges[g]<=completed),
-                     key=lambda g:(max((crit.get(active[m]["criticality"],3) for m in groups[g]["members"] if m in active),default=3),g))
+                     key=lambda g:(priority_deadline[g],max((crit.get(m["criticality"],3) for m in group_items[g]),default=3),g))
         if not ready:
             # Remaining cycles OR dependencies blocked late. Do not issue a false plan.
             for g in sorted(pending):blocked[g]=["unresolved cycle or unscheduled prerequisite: "+", ".join(sorted(edges[g]-completed))]
             break
-        chosen=[];n=0;team={};tool={}
+        # Reject groups that cannot meet a deadline even alone at the current
+        # position, not groups that merely fail when batched with another group.
+        late=[g for g in ready if deadline_conflict(group_items[g])]
+        if late:
+            for g in late:blocked[g]=["exit deadline missed under proposed ordering; review alternative schedules"]
+            _propagate(blocked,edges,groups);pending-=set(blocked);continue
+        chosen=[];n=0;team={};tool={};members=[]
         for gid in ready:
             if not fits(gid,n,team,tool):continue
-            chosen.append(gid);count,tc,lc=demand(gid);n+=count
+            trial=members+group_items[gid]
+            if deadline_conflict(trial):continue
+            # Do not make a deadline-bearing wave undated merely by adding
+            # another group with unknown duration.
+            if chosen and current is not None and window(members) is not None and window(trial) is None and any(m["deadline"] for m in trial):continue
+            chosen.append(gid);members=trial;count,tc,lc=demand(gid);n+=count
             for k,v in tc.items():team[k]=team.get(k,0)+v
             for k,v in lc.items():tool[k]=tool.get(k,0)+v
-        members=[active[m] for g in chosen for m in groups[g]["members"]]
+        if not chosen:
+            # Individual capacity validation should make this unreachable,
+            # but the loop must always make progress even if packing changes.
+            for g in ready:blocked[g]=["no ready group fits the proposed wave constraints"]
+            _propagate(blocked,edges,groups);pending-=set(blocked);continue
         dates=None;duration=None
         if all(m["days"] is not None for m in members):duration=max(m["days"] for m in members)
         if current is not None and duration is not None:
-            a,b=_next_window(current,duration,blackouts)
-            late=[m["workload_id"] for m in members if m["deadline"] and b>_date(m["deadline"],"exit_deadline")]
-            if late:
-                for wid in late:blocked.setdefault(membership[wid],[]).append("cannot meet supplied exit deadline")
-                _propagate(blocked,edges,groups);pending-=set(blocked);continue
+            a,b=window(members)
             dates={"start":a.isoformat(),"end":b.isoformat()};current=b+timedelta(days=1)
         elif current is not None:
             # Unknown duration makes this and all following dates unverified.
@@ -226,4 +260,4 @@ def plan_waves(decision_payload:dict, dep_payload:dict, constraints:dict)->dict:
     # The order alone does not validate a pilot; it is a review proposal.
     return {"schema_version":"2.0","waves":waves,"deferred":deferred,"blocked_groups":blocked,
             "pilot_candidate_wave":1 if waves else None,"schedule_status":"proposed_only",
-            "note":"No wave is execution-authorised. Undated waves do not establish compliance with dates/blackouts."}
+            "note":"No wave is execution-authorised. Undated waves do not establish compliance with dates/blackouts. Deadline-aware greedy ordering is not a feasibility proof."}

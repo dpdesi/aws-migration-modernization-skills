@@ -67,6 +67,42 @@ class DecisionTests(unittest.TestCase):
         w["name"]="Fictional changed"
         stale=assess_workload(w,"gcp",POLICY,CATALOGUE,a)
         self.assertEqual(stale["approval"]["status"],"stale")
+    def test_prior_review_cannot_override_blocked_current_result(self):
+        w=evaluated(workload(),{"gcp-rehost-compute":4,"gcp-replatform-cloud-run":3})
+        d=assess_workload(w,"gcp",POLICY,CATALOGUE)
+        prior=record_review(d,review_for(d))
+        w["candidate_evaluations"]["gcp-replatform-cloud-run"]["gates"]["compatibility"]["status"]="unknown"
+        current=assess_workload(w,"gcp",POLICY,CATALOGUE)
+        # Even if an inconsistent prior claims this input hash, gates still win.
+        prior["input_hash"]=prior["approval"]["input_hash"]=current["input_hash"]
+        checked=assess_workload(w,"gcp",POLICY,CATALOGUE,prior)
+        self.assertEqual(checked["status"],"needs_evidence")
+        self.assertEqual(checked["approval"]["status"],"stale")
+        self.assertIsNone(checked["recommended_candidate_id"])
+        self.assertIsNone(checked["execution_handoff"])
+    def test_tie_review_carry_forward_still_valid(self):
+        w=evaluated(workload(),{"gcp-replatform-cloud-run":3,"gcp-rehost-compute":3})
+        d=assess_workload(w,"gcp",POLICY,CATALOGUE)
+        approved=record_review(d,review_for(d,"gcp-rehost-compute"))
+        self.assertEqual(assess_workload(w,"gcp",POLICY,CATALOGUE,approved),approved)
+    def test_prior_review_requires_valid_metadata_and_rebuilds_handoff(self):
+        w=evaluated(workload(),{"gcp-rehost-compute":4})
+        d=assess_workload(w,"gcp",POLICY,CATALOGUE)
+        approved=record_review(d,review_for(d))
+        tampered=deepcopy(approved);tampered["execution_handoff"]["requires_separate_execution_authorisation"]=False
+        self.assertEqual(assess_workload(w,"gcp",POLICY,CATALOGUE,tampered),approved)
+        tampered["approval"]["reviewer_id"]=""
+        checked=assess_workload(w,"gcp",POLICY,CATALOGUE,tampered)
+        self.assertEqual(checked["status"],"proposed")
+        self.assertEqual(checked["approval"]["status"],"stale")
+        self.assertIsNone(checked["execution_handoff"])
+    def test_import_issues_clear_prior_execution_handoff(self):
+        w=evaluated(workload(),{"gcp-rehost-compute":4})
+        d=assess_workload(w,"gcp",POLICY,CATALOGUE)
+        prior=record_review(d,review_for(d))
+        checked=assess_inventory({"workloads":[w],"import_issues":["conflict"]},"gcp",POLICY,CATALOGUE,{"decisions":[prior]})["decisions"][0]
+        self.assertEqual(checked["status"],"needs_evidence")
+        self.assertIsNone(checked["execution_handoff"])
     def test_reviewer_cannot_approve_unknown(self):
         w=workload();d=assess_workload(w,"gcp",POLICY,CATALOGUE)
         with self.assertRaises(AssessmentError):record_review(d,review_for(d,"gcp-rehost-compute"))

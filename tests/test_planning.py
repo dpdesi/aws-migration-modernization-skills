@@ -45,6 +45,37 @@ class PlanningTests(unittest.TestCase):
         self.a["exit_deadline"]="2027-01-02"
         r=self.plan(extra={"start_date":"2027-01-01","blackout_windows":[{"start":"2027-01-01","end":"2027-01-03"}],"max_wave_size":1})
         self.assertIn("workload:A",r["blocked_groups"])
+    def test_deadline_precedes_criticality(self):
+        self.a["criticality"]="low";self.b["criticality"]="high"
+        self.b["exit_deadline"]="2027-01-02"
+        r=self.plan(extra={"start_date":"2027-01-01","max_wave_size":1})
+        self.assertFalse(r["blocked_groups"])
+        self.assertEqual([w["workload_ids"] for w in r["waves"]],[["B"],["A"]])
+        self.assertEqual(r["waves"][0]["dates"]["end"],"2027-01-02")
+    def test_deadline_does_not_block_feasible_separate_group(self):
+        self.b["exit_deadline"]="2027-01-01"
+        self.c["workload_metadata"]["B"]["duration_days"]=1
+        r=self.plan(extra={"start_date":"2027-01-01"})
+        self.assertFalse(r["blocked_groups"])
+        self.assertEqual([w["workload_ids"] for w in r["waves"]],[["B"],["A"]])
+    def test_deadline_prioritises_prerequisite(self):
+        c=result("C");self.a["criticality"]="high"
+        self.b["exit_deadline"]="2027-01-04"
+        self.c["workload_metadata"]["C"]={"duration_days":2,"tool":"migrate"}
+        r=self.plan(ds=[self.a,self.b,c],deps=[{"from":"B","to":"A","type":"hard"}],extra={"start_date":"2027-01-01","max_wave_size":1})
+        self.assertFalse(r["blocked_groups"])
+        self.assertEqual([w["workload_ids"] for w in r["waves"]],[["A"],["B"],["C"]])
+    def test_oversized_atomic_group_blocks_cleanly(self):
+        r=self.plan(extra={"max_wave_size":1,"move_groups":[{"id":"AB","workload_ids":["A","B"],"atomic":True,"cutover_evidence_ref":"synthetic"}]})
+        self.assertFalse(r["waves"])
+        self.assertIn("AB",r["blocked_groups"])
+    def test_unknown_duration_does_not_erase_dated_deadline(self):
+        self.b["exit_deadline"]="2027-01-02"
+        self.c["workload_metadata"]["A"].pop("duration_days")
+        r=self.plan(extra={"start_date":"2027-01-01"})
+        self.assertEqual(r["waves"][0]["workload_ids"],["B"])
+        self.assertEqual(r["waves"][0]["dates"]["end"],"2027-01-02")
+        self.assertIsNone(r["waves"][1]["dates"])
     def test_foundation_missing_blocks(self):
         self.assertFalse(self.plan(extra={"foundation_readiness":{}})["waves"])
     def test_no_date_if_missing_duration(self):

@@ -206,12 +206,16 @@ def assess_workload(w: dict, target: str, policy: dict, catalogue: dict, prior: 
         result["status"]="proposed";result["recommended_candidate_id"]=eligible[0]["candidate_id"]
     if prior and prior.get("approval",{}).get("status")=="approved":
         old=prior["approval"]
-        if prior.get("input_hash")==base_hash and old.get("candidate_id") in {c["candidate_id"] for c in eligible} and old.get("input_hash")==base_hash:
-            result["approval"]=deepcopy(old);result["status"]="approved"
-            result["recommended_candidate_id"]=old["candidate_id"]
-            result["execution_handoff"]=deepcopy(prior.get("execution_handoff"))
-        else:
-            result["approval"]={"status":"stale","prior_candidate_id":old.get("candidate_id")}
+        # A matching hash is necessary, not sufficient: reapply the same review
+        # validation to the current result, including tied candidates.
+        if (result["status"] in {"proposed","needs_review"}
+                and prior.get("workload_id")==result["workload_id"]
+                and prior.get("input_hash")==base_hash and old.get("input_hash")==base_hash):
+            try:
+                return record_review(result,{**old,"workload_id":result["workload_id"]})
+            except AssessmentError:
+                pass
+        result["approval"]={"status":"stale","prior_candidate_id":old.get("candidate_id")}
     return result
 
 def assess_inventory(payload: dict, target: str, policy: dict, catalogue: dict, prior: dict | None=None) -> dict:
@@ -226,6 +230,7 @@ def assess_inventory(payload: dict, target: str, policy: dict, catalogue: dict, 
         for d in decisions:
             d["status"]="needs_evidence";d["approval"]={"status":"not_requested"}
             d["recommended_candidate_id"]=None
+            d["execution_handoff"]=None
             d["evidence_required"].append("Inventory import issues must be reconciled: see import_issues")
     return {"schema_version":SCHEMA_VERSION,"policy_version":policy["policy_version"],"catalog_version":catalogue["catalog_version"],
             "target_platform":target,"import_issues":payload.get("import_issues",[]),"decisions":decisions}
