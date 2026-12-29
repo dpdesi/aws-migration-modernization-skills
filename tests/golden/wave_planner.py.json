@@ -1,0 +1,67 @@
+{
+  "script": "skills/aws-migration-assessment/scripts/wave_planner.py",
+  "input": {
+    "workloads": [
+      {
+        "id": "A",
+        "name": "Example A",
+        "recommended_r": "replatform",
+        "business_criticality": "low"
+      },
+      {
+        "id": "B",
+        "name": "Example B",
+        "recommended_r": "rehost",
+        "business_criticality": "high"
+      }
+    ],
+    "dependencies": [
+      {
+        "from": "B",
+        "to": "A"
+      }
+    ]
+  },
+  "expected": {
+    "foundation_wave": {
+      "wave_number": 0,
+      "purpose": "Landing zone, IAM, networking, observability, IaC standards. Must complete before workload waves.",
+      "workloads": [],
+      "duration_estimate_weeks": 6
+    },
+    "pilot_wave": 1,
+    "waves": [
+      {
+        "wave_number": 1,
+        "is_pilot": true,
+        "workloads": [
+          "A"
+        ],
+        "primary_r": "replatform",
+        "duration_estimate_weeks": 4,
+        "rationale": "Pilot wave: low-risk replatform workloads to validate runbooks and team capacity."
+      },
+      {
+        "wave_number": 2,
+        "is_pilot": false,
+        "workloads": [
+          "B"
+        ],
+        "primary_r": "rehost",
+        "duration_estimate_weeks": 3,
+        "rationale": "Rehost wave with 1 workloads sharing the same migration tooling."
+      }
+    ],
+    "deferred": {
+      "retire": [],
+      "retain": []
+    },
+    "summary": {
+      "total_workloads": 2,
+      "total_active_waves": 2,
+      "retired": 0,
+      "retained": 0,
+      "estimated_total_weeks": 13
+    }
+  }
+}

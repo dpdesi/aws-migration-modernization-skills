@@ -1,0 +1,3 @@
+workload_id,name,source_estate_id,environment,owner_id,criticality,asset_id,component_kind,deployment_model,runtime,engine,source_system,observed_at
+fake-dc-01,Fictional legacy API,example-datacentre,nonprod,example-team,medium,fake-server-01,application,vm,dotnet_framework,,synthetic_vm_inventory,2026-12-20T00:00:00Z
+fake-dc-01,Fictional legacy API,example-datacentre,nonprod,example-team,medium,fake-db-01,database,vm,,sqlserver,synthetic_vm_inventory,2026-12-20T00:00:00Z

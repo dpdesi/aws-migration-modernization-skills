@@ -1,0 +1,89 @@
+{
+  "currency": "GBP",
+  "cost_basis": "fully_loaded",
+  "comparison_basis": "synthetic common demand and availability",
+  "horizon_months": 4,
+  "baseline_monthly": [
+    {
+      "run": 100
+    },
+    {
+      "run": 100
+    },
+    {
+      "run": 100
+    },
+    {
+      "run": 100
+    }
+  ],
+  "options": [
+    {
+      "candidate_id": "example",
+      "scenario": "base",
+      "assumptions": [
+        "synthetic rate; no discount"
+      ],
+      "unconfirmed_discount_included": false,
+      "steady_state_from_month": 2,
+      "monthly": [
+        {
+          "source_remaining": {
+            "total": 100
+          },
+          "target_running": {
+            "total": 50
+          },
+          "transition": {
+            "labor": 30
+          },
+          "exit_costs": {
+            "total": 0
+          }
+        },
+        {
+          "source_remaining": {
+            "total": 0
+          },
+          "target_running": {
+            "total": 50
+          },
+          "transition": {
+            "labor": 0
+          },
+          "exit_costs": {
+            "total": 0
+          }
+        },
+        {
+          "source_remaining": {
+            "total": 0
+          },
+          "target_running": {
+            "total": 50
+          },
+          "transition": {
+            "labor": 0
+          },
+          "exit_costs": {
+            "total": 0
+          }
+        },
+        {
+          "source_remaining": {
+            "total": 0
+          },
+          "target_running": {
+            "total": 50
+          },
+          "transition": {
+            "labor": 0
+          },
+          "exit_costs": {
+            "total": 0
+          }
+        }
+      ]
+    }
+  ]
+}

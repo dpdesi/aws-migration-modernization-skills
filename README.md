@@ -1,5 +1,16 @@
 # AWS Migration & Modernization Skills
 
+> **V2: provider-independent assessment.** The repository now includes an offline toolkit for AWS and on-premises sources targeting Google Cloud, with evidence-gated placement, comparable costs and dependency-aware waves. See the [V2 guide](references/v2/guide.md) for installation, contracts, examples and limitations. The two original AWS skills below remain unchanged. Use the new workflows rather than the legacy defaults for modernisation-first decisions.
+
+New skills: `migration-assessment`, `modernization-assessment`, `foundation-assessment`, `gcp-target-design`.
+
+```bash
+python -m cloud_assessment --help
+python -m unittest discover -v
+python tools/package_skills.py
+```
+
+
 A pack of two [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills) that own the **assessment phase** for AWS migration and modernization work, then route execution to specialist skills.
 
 | Skill | Use when |

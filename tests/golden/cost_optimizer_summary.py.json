@@ -1,0 +1,51 @@
+{
+  "script": "skills/aws-modernization-assessment/scripts/cost_optimizer_summary.py",
+  "input": {
+    "account_id": "synthetic",
+    "recommendations": [
+      {
+        "resource_type": "ec2",
+        "resource_id": "example",
+        "finding": "over-provisioned",
+        "estimated_monthly_savings_usd": 500,
+        "performance_risk": "low"
+      }
+    ]
+  },
+  "expected": {
+    "account_id": "synthetic",
+    "summary": {
+      "total_recommendations": 1,
+      "over_provisioned_count": 1,
+      "under_provisioned_count": 0,
+      "optimized_count": 0,
+      "graviton_step_count": 0,
+      "estimated_monthly_savings_usd_total": 500,
+      "estimated_monthly_savings_usd_from_overprovisioned": 500,
+      "estimated_monthly_savings_usd_from_graviton": 0,
+      "estimated_annual_savings_usd": 6000
+    },
+    "by_resource_type": {
+      "ec2": {
+        "count": 1,
+        "monthly_savings_usd": 500
+      }
+    },
+    "top_recommendations": [
+      {
+        "resource_type": "ec2",
+        "resource_id": "example",
+        "finding": "over-provisioned",
+        "estimated_monthly_savings_usd": 500,
+        "performance_risk": "low"
+      }
+    ],
+    "notes": [
+      "Process under-provisioned findings BEFORE Replatform/Refactor \u2014 don't carry under-sizing forward.",
+      "Graviton steps are usually free wins; prioritize unless workload has x86-only deps.",
+      "High performance_risk items need load-test validation before applying.",
+      "Right-size monthly savings under $50 individually rarely justify the change effort \u2014 bundle them."
+    ],
+    "next_step_hint": "For each top recommendation: feed resource attributes into modernization_recommender.py with compute_optimizer_finding=over-provisioned and compute_optimizer_savings_usd_per_month set."
+  }
+}

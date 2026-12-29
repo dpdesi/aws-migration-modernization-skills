@@ -1,0 +1,109 @@
+{
+  "script": "skills/aws-migration-assessment/scripts/inventory_validator.py",
+  "input": {
+    "name": "Example web",
+    "deployment_target": "vm",
+    "business_criticality": "medium",
+    "active_users_90d": 100,
+    "change_frequency": "high"
+  },
+  "expected": {
+    "summary": {
+      "total_workloads": 1,
+      "ready_for_recommender": 1,
+      "by_confidence": {
+        "high": 0,
+        "medium": 1,
+        "low": 0
+      },
+      "average_completeness_score": 52.0
+    },
+    "workloads": [
+      {
+        "workload": "Example web",
+        "completeness_score": 52,
+        "confidence": "medium",
+        "errors": [],
+        "warnings": [],
+        "populated_fields": [
+          "name",
+          "deployment_target",
+          "business_criticality",
+          "active_users_90d",
+          "change_frequency"
+        ],
+        "missing_fields": [
+          {
+            "field": "datastore_type",
+            "weight": 8,
+            "how_to_fill": "Architecture review"
+          },
+          {
+            "field": "managed_service_match",
+            "weight": 8,
+            "how_to_fill": "Architecture review (e.g., self-hosted Postgres \u2192 rds-postgres)"
+          },
+          {
+            "field": "annual_onprem_cost_usd",
+            "weight": 7,
+            "how_to_fill": "Finance / fully-loaded TCO calculation (see references/tco_modeling.md)"
+          },
+          {
+            "field": "datastore_self_managed",
+            "weight": 6,
+            "how_to_fill": "Architecture review"
+          },
+          {
+            "field": "cloud_native_benefit",
+            "weight": 6,
+            "how_to_fill": "Architecture review \u2014 does scale-to-zero / global / ML matter?"
+          },
+          {
+            "field": "language",
+            "weight": 5,
+            "how_to_fill": "Architecture review / source control"
+          },
+          {
+            "field": "regulatory_constraints",
+            "weight": 5,
+            "how_to_fill": "Compliance team / data classification register"
+          },
+          {
+            "field": "saas_replacement_available",
+            "weight": 5,
+            "how_to_fill": "Architecture review"
+          },
+          {
+            "field": "time_pressure_months",
+            "weight": 5,
+            "how_to_fill": "Program plan / data center exit deadline"
+          },
+          {
+            "field": "license_lock_in",
+            "weight": 4,
+            "how_to_fill": "Procurement / contract review"
+          },
+          {
+            "field": "vmware_native",
+            "weight": 3,
+            "how_to_fill": "vCenter / hypervisor inventory"
+          },
+          {
+            "field": "dependency_count_inbound",
+            "weight": 3,
+            "how_to_fill": "ADS network connections, APM service map"
+          },
+          {
+            "field": "dependency_count_outbound",
+            "weight": 3,
+            "how_to_fill": "ADS network connections, APM service map"
+          }
+        ],
+        "ready_for_recommender": true
+      }
+    ],
+    "next_steps": [
+      "All workloads ready \u2014 proceed to scripts/seven_rs_recommender.py"
+    ]
+  }
+}

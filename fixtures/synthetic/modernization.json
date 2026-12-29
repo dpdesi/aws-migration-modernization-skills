@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.0",
+  "workload_id": "fake-gcp-app",
+  "name": "Fictional workload fake-gcp-app",
+  "source_platform": "gcp",
+  "source_estate_id": "gcp-synthetic",
+  "environment": "nonprod",
+  "owner_id": "example-team",
+  "criticality": "low",
+  "components": [
+    {
+      "id": "fake-gcp-app-component",
+      "kind": "application",
+      "deployment_model": "vm",
+      "source_platform": "gcp",
+      "source_estate_id": "gcp-synthetic",
+      "evidence_refs": [
+        "fake-gcp-app-synthetic"
+      ],
+      "lifecycle": {
+        "status": "supported",
+        "source_reference": "synthetic lifecycle record",
+        "evidence_refs": [
+          "fake-gcp-app-synthetic"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "example-rto",
+      "category": "resilience",
+      "mandatory": true,
+      "rto_minutes": 60,
+      "evidence_refs": [
+        "fake-gcp-app-synthetic"
+      ]
+    }
+  ],
+  "dependencies": [],
+  "dependencies_confirmed": true,
+  "dependency_evidence_refs": [
+    "fake-gcp-app-synthetic"
+  ],
+  "evidence": [
+    {
+      "id": "fake-gcp-app-synthetic",
+      "source": "synthetic reviewed fixture",
+      "observed_at": "2026-12-20T00:00:00Z",
+      "quality": "provided"
+    }
+  ],
+  "current_cost": {
+    "amount": 100,
+    "currency": "GBP",
+    "period": "monthly",
+    "basis": "synthetic",
+    "evidence_refs": [
+      "fake-gcp-app-synthetic"
+    ]
+  },
+  "utilisation_profile": {
+    "cpu_p95": 35,
+    "evidence_refs": [
+      "fake-gcp-app-synthetic"
+    ]
+  },
+  "target_platforms_to_assess": [
+    "gcp"
+  ],
+  "foundation_requirements": [
+    "project-vending"
+  ],
+  "candidate_evaluations": {},
+  "optimization_findings": [
+    {
+      "id": "fake-finding",
+      "action": "right-size",
+      "rationale": "Fictional utilisation observation; performance review passed",
+      "evidence_refs": [
+        "fake-gcp-app-synthetic"
+      ],
+      "performance_impact_review": "pass",
+      "estimated_monthly_savings": {
+        "amount": 5,
+        "currency": "GBP"
+      }
+    }
+  ]
+}

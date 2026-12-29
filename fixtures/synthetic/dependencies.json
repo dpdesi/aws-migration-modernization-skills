@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    {
+      "consumer_workload_id": "fake-aws-web",
+      "provider_workload_id": "fake-aws-db",
+      "cutover_constraint": "hard"
+    }
+  ]
+}
