@@ -1,0 +1,35 @@
+{
+  "script": "skills/aws-modernization-assessment/scripts/modernization_recommender.py",
+  "input": {
+    "name": "Example API",
+    "deployment_target": "ec2",
+    "compute_optimizer_finding": "over-provisioned",
+    "compute_optimizer_savings_usd_per_month": 800
+  },
+  "expected": {
+    "workload": "Example API",
+    "recommendation": "right-size",
+    "confidence": "high",
+    "score_margin_over_second": 6.0,
+    "alternatives": [
+      "replatform"
+    ],
+    "scores": {
+      "right-size": 8.0,
+      "replatform": 2.0,
+      "retire": 0.0,
+      "repurchase": 0.0,
+      "refactor": 0.0
+    },
+    "rationale": {
+      "right-size": [
+        "Compute Optimizer: over-provisioned",
+        "projected savings ~$800/month is material"
+      ],
+      "replatform": [
+        "EC2-based deployment \u2014 Fargate or App Runner often a fit"
+      ]
+    },
+    "next_step_hint": "Hand off to aws-billing-and-cost-management for Compute Optimizer-driven changes; aws-cdk for IaC update."
+  }
+}

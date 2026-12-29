@@ -1,0 +1,40 @@
+{
+  "script": "skills/aws-migration-assessment/scripts/seven_rs_recommender.py",
+  "input": {
+    "name": "Example web",
+    "deployment_target": "vm",
+    "business_criticality": "medium",
+    "change_frequency": "high",
+    "managed_service_match": "rds-postgres",
+    "cloud_native_benefit": "high"
+  },
+  "expected": {
+    "workload": "Example web",
+    "recommendation": "refactor",
+    "confidence": "high",
+    "score_margin_over_second": 3.0,
+    "alternatives": [
+      "replatform",
+      "rehost"
+    ],
+    "scores": {
+      "refactor": 8.0,
+      "replatform": 5.0,
+      "rehost": 0.5,
+      "retire": 0.0,
+      "retain": 0.0,
+      "relocate": 0.0,
+      "repurchase": 0.0
+    },
+    "rationale": {
+      "replatform": [
+        "managed-service match available (rds-postgres)"
+      ],
+      "refactor": [
+        "high change frequency \u2014 cloud-native agility matters",
+        "strong expected cloud-native benefit (scale-to-zero / global / ML)"
+      ]
+    },
+    "next_step_hint": "Hand off to aws-serverless / aws-amplify / aws-transform depending on target."
+  }
+}

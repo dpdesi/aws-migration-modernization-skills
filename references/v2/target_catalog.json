@@ -1,0 +1,16 @@
+{
+  "catalog_version": "2026-12-29.1",
+  "verified_on": "2026-12-29",
+  "patterns": [
+    {"id":"gcp-rehost-compute","platform":"gcp","strategy":"rehost","label":"Compute Engine VM","applicability":"vm","pattern":"Compute Engine; Migrate to Virtual Machines for supported sources","reference":"https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/discover/architecture"},
+    {"id":"gcp-relocate-vmware","platform":"gcp","strategy":"relocate","label":"Google Cloud VMware Engine","applicability":"vmware","pattern":"Preserve VMware model where support, constraints and TCO justify","reference":"https://docs.cloud.google.com/vmware-engine/docs/workloads/howto-migrate-workloads"},
+    {"id":"gcp-replatform-cloud-run","platform":"gcp","strategy":"replatform","label":"Cloud Run","applicability":"application","pattern":"Supported stateless application/container; verify runtime, connection, scaling and security","reference":"https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run"},
+    {"id":"gcp-replatform-gke","platform":"gcp","strategy":"replatform","label":"Google Kubernetes Engine","applicability":"application","pattern":"Containerised workload where orchestration requirements justify Kubernetes","reference":"https://docs.cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"},
+    {"id":"gcp-replatform-database","platform":"gcp","strategy":"replatform","label":"Managed relational database","applicability":"database","pattern":"Evaluate engine/version/features and Cloud SQL or other suitable target; validate DMS support","reference":"https://docs.cloud.google.com/database-migration/docs/overview"},
+    {"id":"gcp-refactor-native","platform":"gcp","strategy":"refactor","label":"GCP-native redesign","applicability":"application","pattern":"Use Modernization Hub for supported stacks; approve component-level design and test plan","reference":"https://docs.cloud.google.com/modernize/hub/overview"},
+    {"id":"aws-rehost-compute","platform":"aws","strategy":"rehost","label":"EC2 VM","applicability":"vm","pattern":"Evaluate supported source VM migration and OS compatibility","reference":"https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"},
+    {"id":"aws-replatform-containers","platform":"aws","strategy":"replatform","label":"AWS containers","applicability":"application","pattern":"Evaluate ECS/Fargate or EKS according to runtime requirements","reference":"https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"},
+    {"id":"aws-replatform-database","platform":"aws","strategy":"replatform","label":"AWS managed database","applicability":"database","pattern":"Evaluate engine and compatibility; AWS DMS where supported","reference":"https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"},
+    {"id":"aws-refactor-native","platform":"aws","strategy":"refactor","label":"AWS-native redesign","applicability":"application","pattern":"Evaluate cloud-native design and AWS Transform for supported stacks","reference":"https://aws.amazon.com/transform/"}
+  ]
+}

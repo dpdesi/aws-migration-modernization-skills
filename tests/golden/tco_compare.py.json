@@ -1,0 +1,69 @@
+{
+  "script": "skills/aws-migration-assessment/scripts/tco_compare.py",
+  "input": {
+    "workload_name": "Example",
+    "onprem_annual_cost_usd": {
+      "compute": 100000
+    },
+    "aws_annual_cost_usd": {
+      "compute": 60000
+    },
+    "migration_one_time_usd": {
+      "labor": 15000
+    },
+    "dual_running_months": 2
+  },
+  "expected": {
+    "workload": "Example",
+    "onprem": {
+      "annual_usd": 100000,
+      "three_year_usd": 300000,
+      "breakdown": {
+        "compute": 100000
+      }
+    },
+    "migration_one_time_usd": 15000,
+    "dual_running_months": 2,
+    "cases": {
+      "low_case": {
+        "savings_plan_coverage_pct": 30.0,
+        "aws_annual_steady_state_usd": 54600,
+        "year_1_total_usd": 86267,
+        "year_2_total_usd": 54600,
+        "year_3_total_usd": 54600,
+        "aws_3yr_total_usd": 195467,
+        "savings_3yr_usd": 104533,
+        "savings_3yr_pct": 34.8,
+        "break_even_month": 8
+      },
+      "mid_case": {
+        "savings_plan_coverage_pct": 65.0,
+        "aws_annual_steady_state_usd": 48300,
+        "year_1_total_usd": 79967,
+        "year_2_total_usd": 48300,
+        "year_3_total_usd": 48300,
+        "aws_3yr_total_usd": 176567,
+        "savings_3yr_usd": 123433,
+        "savings_3yr_pct": 41.1,
+        "break_even_month": 7
+      },
+      "high_case": {
+        "savings_plan_coverage_pct": 85.0,
+        "aws_annual_steady_state_usd": 44700,
+        "year_1_total_usd": 76367,
+        "year_2_total_usd": 44700,
+        "year_3_total_usd": 44700,
+        "aws_3yr_total_usd": 165767,
+        "savings_3yr_usd": 134233,
+        "savings_3yr_pct": 44.7,
+        "break_even_month": 7
+      }
+    },
+    "headline_mid_case_3yr_savings": 123433,
+    "notes": [
+      "Year 1 includes migration + dual-running. Steady state begins Year 2.",
+      "Always present all three cases \u2014 leading with low-case alone undermines credibility.",
+      "Egress and NAT data-processing are common surprise overruns; confirm with VPC endpoint plan."
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/cloud-assessment/v2/inventory",
+  "title": "Canonical assessment inventory",
+  "oneOf": [{"$ref":"#/$defs/workload"},{"type":"object","required":["schema_version","workloads"],"properties":{"schema_version":{"const":"2.0"},"workloads":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/workload"}},"import_issues":{"type":"array","items":{"type":"string"}}}}],
+  "$defs": {
+    "id":{"type":"string","minLength":1},
+    "nullableString":{"type":["string","null"]},
+    "provider":{"enum":["aws","gcp","onprem"]},
+    "refs":{"type":"array","items":{"$ref":"#/$defs/id"}},
+    "evidence":{"type":"object","required":["id"],"properties":{"id":{"$ref":"#/$defs/id"},"source":{"$ref":"#/$defs/nullableString"},"observed_at":{"$ref":"#/$defs/nullableString"},"quality":{"enum":["provided","observed","estimated","unverified","conflicting","unknown"]}}},
+    "component":{"type":"object","required":["id","kind"],"properties":{"id":{"$ref":"#/$defs/id"},"kind":{"enum":["application","database","compute","storage","network","messaging","saas","mainframe","other"]},"source_platform":{"$ref":"#/$defs/provider"},"source_estate_id":{"$ref":"#/$defs/nullableString"},"deployment_model":{"enum":["vm","container","bare-metal","mainframe","saas","serverless","managed","other",null]},"runtime":{"$ref":"#/$defs/nullableString"},"engine":{"$ref":"#/$defs/nullableString"},"evidence_refs":{"$ref":"#/$defs/refs"}}},
+    "requirement":{"type":"object","required":["id","category","mandatory"],"properties":{"id":{"$ref":"#/$defs/id"},"category":{"$ref":"#/$defs/id"},"mandatory":{"type":"boolean"},"evidence_refs":{"$ref":"#/$defs/refs"}}},
+    "dependency":{"type":"object","required":["provider_workload_id","cutover_constraint"],"properties":{"provider_workload_id":{"$ref":"#/$defs/id"},"type":{"type":"string"},"cutover_constraint":{"enum":["hard","coexistent","unknown"]},"evidence_refs":{"$ref":"#/$defs/refs"}}},
+    "gate":{"type":"object","required":["status"],"properties":{"status":{"enum":["pass","fail","unknown"]},"rationale":{"type":"string"},"evidence_refs":{"$ref":"#/$defs/refs"}}},
+    "metric":{"type":"object","required":["value","rationale","evidence_refs"],"properties":{"value":{"type":"number","minimum":0,"maximum":5},"rationale":{"type":"string"},"evidence_refs":{"$ref":"#/$defs/refs"}}},
+    "evaluation":{"type":"object","properties":{"gates":{"type":"object","additionalProperties":{"$ref":"#/$defs/gate"}},"metrics":{"type":"object","additionalProperties":{"$ref":"#/$defs/metric"}},"target_components":{"type":"array"}}},
+    "workload":{"type":"object","required":["schema_version","workload_id","name","source_platform","components","requirements","dependencies","evidence"],"properties":{"schema_version":{"const":"2.0"},"workload_id":{"$ref":"#/$defs/id"},"name":{"$ref":"#/$defs/id"},"source_platform":{"$ref":"#/$defs/provider"},"source_estate_id":{"$ref":"#/$defs/nullableString"},"environment":{"$ref":"#/$defs/nullableString"},"owner_id":{"$ref":"#/$defs/nullableString"},"criticality":{"enum":["low","medium","high","critical",null]},"components":{"type":"array","items":{"$ref":"#/$defs/component"}},"requirements":{"type":"array","items":{"$ref":"#/$defs/requirement"}},"dependencies":{"type":"array","items":{"$ref":"#/$defs/dependency"}},"dependencies_confirmed":{"type":"boolean"},"dependency_evidence_refs":{"$ref":"#/$defs/refs"},"evidence":{"type":"array","items":{"$ref":"#/$defs/evidence"}},"current_cost":{"type":["object","null"]},"utilisation_profile":{"type":["object","null"]},"target_platforms_to_assess":{"type":"array","items":{"$ref":"#/$defs/provider"}},"foundation_requirements":{"$ref":"#/$defs/refs"},"exit_deadline":{"type":["string","null"],"format":"date"},"candidate_evaluations":{"type":"object","additionalProperties":{"$ref":"#/$defs/evaluation"}}}}
+  }
+}

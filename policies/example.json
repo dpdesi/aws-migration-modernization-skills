@@ -1,0 +1,19 @@
+{
+  "policy_version": "example-1.0",
+  "assessment_date": "2026-12-29",
+  "evidence_max_age_days": 180,
+  "weights": {
+    "delivery_risk": 20, "migration_effort": 15, "time_to_exit": 15,
+    "lifecycle_value": 15, "run_cost": 15, "operating_burden": 10, "architecture_fit": 10
+  },
+  "common_target_gates": ["security", "data_residency", "licensing", "resilience", "compatibility", "capacity", "foundation", "dependency_cutover", "exit_deadline", "cost_baseline", "demand_profile"],
+  "strategy_gates": {
+    "retire": ["business_owner_support", "usage_and_dependencies", "data_retention", "exit_deadline"],
+    "retain": ["retention_rationale", "dependency_cutover", "reassessment", "exit_deadline"],
+    "rehost": ["alternatives_compared"],
+    "relocate": ["virtualisation_compatibility", "alternatives_compared"],
+    "repurchase": ["functional_fit", "data_export_and_import"],
+    "replatform": ["component_compatibility"],
+    "refactor": ["engineering_capacity", "business_value"]
+  }
+}

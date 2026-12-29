@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Workload placement decision output",
+  "type":"object",
+  "required":["schema_version","policy_version","catalog_version","target_platform","decisions"],
+  "properties":{
+    "schema_version":{"const":"2.0"},
+    "policy_version":{"type":"string"},
+    "catalog_version":{"type":"string"},
+    "target_platform":{"enum":["aws","gcp"]},
+    "decisions":{"type":"array","items":{"type":"object","required":["workload_id","input_hash","status","recommended_candidate_id","candidates","approval"],"properties":{
+      "workload_id":{"type":["string","null"]},"input_hash":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+      "status":{"enum":["invalid_input","needs_evidence","no_eligible_candidate","needs_review","proposed","approved"]},
+      "recommended_candidate_id":{"type":["string","null"]},"leading_eligible_candidate_id":{"type":["string","null"]},
+      "candidates":{"type":"array","items":{"type":"object","required":["candidate_id","strategy","eligibility","score"],"properties":{"candidate_id":{"type":"string"},"strategy":{"enum":["retire","retain","rehost","relocate","repurchase","replatform","refactor"]},"eligibility":{"enum":["eligible","ineligible","unknown"]},"score":{"type":["number","null"],"minimum":0,"maximum":100}}}},
+      "approval":{"type":"object","required":["status"],"properties":{"status":{"enum":["not_requested","approved","stale"]}}},
+      "execution_handoff":{"type":["object","null"]}
+    }}}
+  }
+}

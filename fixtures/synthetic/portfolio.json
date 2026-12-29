@@ -1,0 +1,642 @@
+{
+  "schema_version": "2.0",
+  "workloads": [
+    {
+      "schema_version": "2.0",
+      "workload_id": "fake-aws-web",
+      "name": "Fictional workload fake-aws-web",
+      "source_platform": "aws",
+      "source_estate_id": "aws-synthetic",
+      "environment": "nonprod",
+      "owner_id": "example-team",
+      "criticality": "low",
+      "components": [{"id": "fake-aws-web-component", "kind": "application", "deployment_model": "vm", "source_platform": "aws", "source_estate_id": "aws-synthetic", "evidence_refs": ["fake-aws-web-synthetic"]}],
+      "requirements": [{"id": "example-rto", "category": "resilience", "mandatory": true, "rto_minutes": 60, "evidence_refs": ["fake-aws-web-synthetic"]}],
+      "dependencies": [],
+      "dependencies_confirmed": true,
+      "dependency_evidence_refs": ["fake-aws-web-synthetic"],
+      "evidence": [{"id": "fake-aws-web-synthetic", "source": "synthetic reviewed fixture", "observed_at": "2026-12-20T00:00:00Z", "quality": "provided"}],
+      "current_cost": {"amount": 100, "currency": "GBP", "period": "monthly", "basis": "synthetic", "evidence_refs": ["fake-aws-web-synthetic"]},
+      "utilisation_profile": {"cpu_p95": 35, "evidence_refs": ["fake-aws-web-synthetic"]},
+      "target_platforms_to_assess": ["gcp"],
+      "foundation_requirements": ["project-vending"],
+      "candidate_evaluations": {
+        "source-retain": {
+          "gates": {
+            "retention_rationale": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "reassessment": {"status": "pass", "rationale": "Fictional reviewed evidence for reassessment", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "retire": {
+          "gates": {
+            "business_owner_support": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "usage_and_dependencies": {"status": "pass", "rationale": "Fictional reviewed evidence for usage_and_dependencies", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "data_retention": {"status": "pass", "rationale": "Fictional reviewed evidence for data_retention", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "repurchase-saas": {
+          "gates": {
+            "functional_fit": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "data_export_and_import": {"status": "pass", "rationale": "Fictional reviewed evidence for data_export_and_import", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-rehost-compute": {
+          "gates": {
+            "alternatives_compared": {"status": "pass", "rationale": "Fictional reviewed evidence for alternatives_compared", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "metrics": {
+            "delivery_risk": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "migration_effort": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "time_to_exit": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "lifecycle_value": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "run_cost": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "operating_burden": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "architecture_fit": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "target_components": [{"source_component_id": "fake-aws-web-component", "target": "Compute Engine VM (synthetic candidate)", "evidence_refs": ["fake-aws-web-synthetic"]}]
+        },
+        "gcp-relocate-vmware": {
+          "gates": {
+            "virtualisation_compatibility": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "alternatives_compared": {"status": "pass", "rationale": "Fictional reviewed evidence for alternatives_compared", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-replatform-cloud-run": {
+          "gates": {
+            "component_compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for component_compatibility", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "metrics": {
+            "delivery_risk": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "migration_effort": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "time_to_exit": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "lifecycle_value": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "run_cost": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "operating_burden": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "architecture_fit": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "target_components": [{"source_component_id": "fake-aws-web-component", "target": "Cloud Run (synthetic candidate)", "evidence_refs": ["fake-aws-web-synthetic"]}]
+        },
+        "gcp-replatform-gke": {
+          "gates": {
+            "component_compatibility": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-replatform-database": {
+          "gates": {
+            "component_compatibility": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-refactor-native": {
+          "gates": {
+            "engineering_capacity": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "business_value": {"status": "pass", "rationale": "Fictional reviewed evidence for business_value", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-web-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-web-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        }
+      }
+    },
+    {
+      "schema_version": "2.0",
+      "workload_id": "fake-dc-dotnet",
+      "name": "Fictional workload fake-dc-dotnet",
+      "source_platform": "onprem",
+      "source_estate_id": "onprem-synthetic",
+      "environment": "nonprod",
+      "owner_id": "example-team",
+      "criticality": "low",
+      "components": [
+        {
+          "id": "fake-dc-dotnet-component",
+          "kind": "application",
+          "deployment_model": "vm",
+          "source_platform": "onprem",
+          "source_estate_id": "onprem-synthetic",
+          "evidence_refs": ["fake-dc-dotnet-synthetic"],
+          "hypervisor": "vmware",
+          "runtime": "dotnet_framework"
+        }
+      ],
+      "requirements": [{"id": "example-rto", "category": "resilience", "mandatory": true, "rto_minutes": 60, "evidence_refs": ["fake-dc-dotnet-synthetic"]}],
+      "dependencies": [],
+      "dependencies_confirmed": true,
+      "dependency_evidence_refs": ["fake-dc-dotnet-synthetic"],
+      "evidence": [{"id": "fake-dc-dotnet-synthetic", "source": "synthetic reviewed fixture", "observed_at": "2026-12-20T00:00:00Z", "quality": "provided"}],
+      "current_cost": {"amount": 100, "currency": "GBP", "period": "monthly", "basis": "synthetic", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+      "utilisation_profile": {"cpu_p95": 35, "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+      "target_platforms_to_assess": ["gcp"],
+      "foundation_requirements": ["project-vending"],
+      "candidate_evaluations": {
+        "source-retain": {
+          "gates": {
+            "retention_rationale": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "reassessment": {"status": "pass", "rationale": "Fictional reviewed evidence for reassessment", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "retire": {
+          "gates": {
+            "business_owner_support": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "usage_and_dependencies": {"status": "pass", "rationale": "Fictional reviewed evidence for usage_and_dependencies", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "data_retention": {"status": "pass", "rationale": "Fictional reviewed evidence for data_retention", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "repurchase-saas": {
+          "gates": {
+            "functional_fit": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "data_export_and_import": {"status": "pass", "rationale": "Fictional reviewed evidence for data_export_and_import", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-rehost-compute": {
+          "gates": {
+            "alternatives_compared": {"status": "pass", "rationale": "Fictional reviewed evidence for alternatives_compared", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "metrics": {
+            "delivery_risk": {"value": 3, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "migration_effort": {"value": 3, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "time_to_exit": {"value": 3, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "lifecycle_value": {"value": 3, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "run_cost": {"value": 3, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "operating_burden": {"value": 3, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "architecture_fit": {"value": 3, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "target_components": [{"source_component_id": "fake-dc-dotnet-component", "target": "Compute Engine VM (synthetic candidate)", "evidence_refs": ["fake-dc-dotnet-synthetic"]}]
+        },
+        "gcp-relocate-vmware": {
+          "gates": {
+            "virtualisation_compatibility": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "alternatives_compared": {"status": "pass", "rationale": "Fictional reviewed evidence for alternatives_compared", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-replatform-cloud-run": {
+          "gates": {
+            "component_compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for component_compatibility", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "compatibility": {"status": "unknown", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "metrics": {
+            "delivery_risk": {"value": 5, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "migration_effort": {"value": 5, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "time_to_exit": {"value": 5, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "lifecycle_value": {"value": 5, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "run_cost": {"value": 5, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "operating_burden": {"value": 5, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "architecture_fit": {"value": 5, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "target_components": [{"source_component_id": "fake-dc-dotnet-component", "target": "Cloud Run (synthetic candidate)", "evidence_refs": ["fake-dc-dotnet-synthetic"]}]
+        },
+        "gcp-replatform-gke": {
+          "gates": {
+            "component_compatibility": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-replatform-database": {
+          "gates": {
+            "component_compatibility": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-refactor-native": {
+          "gates": {
+            "engineering_capacity": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "business_value": {"status": "pass", "rationale": "Fictional reviewed evidence for business_value", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-dc-dotnet-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-dc-dotnet-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        }
+      }
+    },
+    {
+      "schema_version": "2.0",
+      "workload_id": "fake-aws-db",
+      "name": "Fictional workload fake-aws-db",
+      "source_platform": "aws",
+      "source_estate_id": "aws-synthetic",
+      "environment": "nonprod",
+      "owner_id": "example-team",
+      "criticality": "low",
+      "components": [
+        {
+          "id": "fake-aws-db-component",
+          "kind": "database",
+          "deployment_model": "managed",
+          "source_platform": "aws",
+          "source_estate_id": "aws-synthetic",
+          "evidence_refs": ["fake-aws-db-synthetic"],
+          "engine": "postgresql",
+          "hosting": "managed"
+        }
+      ],
+      "requirements": [{"id": "example-rto", "category": "resilience", "mandatory": true, "rto_minutes": 60, "evidence_refs": ["fake-aws-db-synthetic"]}],
+      "dependencies": [],
+      "dependencies_confirmed": true,
+      "dependency_evidence_refs": ["fake-aws-db-synthetic"],
+      "evidence": [{"id": "fake-aws-db-synthetic", "source": "synthetic reviewed fixture", "observed_at": "2026-12-20T00:00:00Z", "quality": "provided"}],
+      "current_cost": {"amount": 100, "currency": "GBP", "period": "monthly", "basis": "synthetic", "evidence_refs": ["fake-aws-db-synthetic"]},
+      "utilisation_profile": {"cpu_p95": 35, "evidence_refs": ["fake-aws-db-synthetic"]},
+      "target_platforms_to_assess": ["gcp"],
+      "foundation_requirements": ["project-vending"],
+      "candidate_evaluations": {
+        "source-retain": {
+          "gates": {
+            "retention_rationale": {"status": "pass", "rationale": "Fictional reviewed evidence for retention_rationale", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "reassessment": {"status": "pass", "rationale": "Fictional reviewed evidence for reassessment", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "metrics": {
+            "delivery_risk": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "migration_effort": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "time_to_exit": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "lifecycle_value": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "run_cost": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "operating_burden": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "architecture_fit": {"value": 2, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "target_components": [{"source_component_id": "fake-aws-db-component", "target": "Retain source (synthetic candidate)", "evidence_refs": ["fake-aws-db-synthetic"]}]
+        },
+        "retire": {
+          "gates": {
+            "business_owner_support": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "usage_and_dependencies": {"status": "pass", "rationale": "Fictional reviewed evidence for usage_and_dependencies", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "data_retention": {"status": "pass", "rationale": "Fictional reviewed evidence for data_retention", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "repurchase-saas": {
+          "gates": {
+            "functional_fit": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "data_export_and_import": {"status": "pass", "rationale": "Fictional reviewed evidence for data_export_and_import", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-rehost-compute": {
+          "gates": {
+            "alternatives_compared": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-relocate-vmware": {
+          "gates": {
+            "virtualisation_compatibility": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "alternatives_compared": {"status": "pass", "rationale": "Fictional reviewed evidence for alternatives_compared", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-replatform-cloud-run": {
+          "gates": {
+            "component_compatibility": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-replatform-gke": {
+          "gates": {
+            "component_compatibility": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        },
+        "gcp-replatform-database": {
+          "gates": {
+            "component_compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for component_compatibility", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "metrics": {
+            "delivery_risk": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "migration_effort": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "time_to_exit": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "lifecycle_value": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "run_cost": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "operating_burden": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "architecture_fit": {"value": 4, "rationale": "Synthetic comparison rating", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "target_components": [{"source_component_id": "fake-aws-db-component", "target": "Managed relational database (synthetic candidate)", "evidence_refs": ["fake-aws-db-synthetic"]}]
+        },
+        "gcp-refactor-native": {
+          "gates": {
+            "engineering_capacity": {"status": "fail", "rationale": "Fictional option rejected after review", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "business_value": {"status": "pass", "rationale": "Fictional reviewed evidence for business_value", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "security": {"status": "pass", "rationale": "Fictional reviewed evidence for security", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "data_residency": {"status": "pass", "rationale": "Fictional reviewed evidence for data_residency", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "licensing": {"status": "pass", "rationale": "Fictional reviewed evidence for licensing", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "resilience": {"status": "pass", "rationale": "Fictional reviewed evidence for resilience", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "compatibility": {"status": "pass", "rationale": "Fictional reviewed evidence for compatibility", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "capacity": {"status": "pass", "rationale": "Fictional reviewed evidence for capacity", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "foundation": {"status": "pass", "rationale": "Fictional reviewed evidence for foundation", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "dependency_cutover": {"status": "pass", "rationale": "Fictional reviewed evidence for dependency_cutover", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "exit_deadline": {"status": "pass", "rationale": "Fictional reviewed evidence for exit_deadline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "cost_baseline": {"status": "pass", "rationale": "Fictional reviewed evidence for cost_baseline", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "demand_profile": {"status": "pass", "rationale": "Fictional reviewed evidence for demand_profile", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "requirement:example-rto": {"status": "pass", "rationale": "Fictional reviewed evidence for requirement:example-rto", "evidence_refs": ["fake-aws-db-synthetic"]},
+            "applicability": {"status": "pass", "rationale": "Fictional reviewed evidence for applicability", "evidence_refs": ["fake-aws-db-synthetic"]}
+          },
+          "metrics": {},
+          "target_components": []
+        }
+      }
+    }
+  ]
+}

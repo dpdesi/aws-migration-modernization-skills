@@ -1,0 +1,25 @@
+{
+  "max_wave_size": 2,
+  "foundation_readiness": {
+    "project-vending": "ready"
+  },
+  "workload_metadata": {
+    "fake-aws-web": {
+      "team": "example-team",
+      "tool": "example-container",
+      "duration_days": 3
+    },
+    "fake-aws-db": {
+      "team": "example-team",
+      "tool": "example-database",
+      "duration_days": 2
+    }
+  },
+  "start_date": "2027-01-04",
+  "blackout_windows": [
+    {
+      "start": "2027-01-04",
+      "end": "2027-01-05"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "target_platform": "gcp",
+  "evidence": [
+    {
+      "id": "example-foundation",
+      "source": "synthetic reviewed fixture",
+      "observed_at": "2026-12-20T00:00:00Z"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "project-vending",
+      "capability": "project-vending",
+      "requirement": "Fictional approved project provisioning",
+      "owner_id": "example-platform",
+      "evidence_refs": [
+        "example-foundation"
+      ],
+      "selected_pattern": "Synthetic project factory pattern",
+      "tests": [
+        {
+          "id": "test-01",
+          "criterion": "Create example project with controls",
+          "status": "pass",
+          "evidence_refs": [
+            "example-foundation"
+          ]
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "reviewer_id": "example-reviewer",
+        "evidence_refs": [
+          "example-foundation"
+        ]
+      }
+    }
+  ]
+}
